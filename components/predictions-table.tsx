@@ -24,7 +24,7 @@ function Trend({ trend }: { trend: string }) {
 
 export function PredictionsTable({ predictions }: { predictions: Prediction[] }) {
   return (
-    <div className="rounded-lg border border-border bg-card">
+    <div className="min-w-0 rounded-lg border border-border bg-card">
       <div className="border-b border-border p-4">
         <h2 className="text-sm font-semibold text-foreground">Predictive Hotspot Forecast</h2>
         <p className="text-xs text-muted-foreground">

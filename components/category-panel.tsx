@@ -12,7 +12,7 @@ export function CategoryPanel({ categories }: { categories: CategoryStat[] }) {
   const maxRecent = Math.max(1, ...categories.map((c) => c.recent))
 
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className="min-w-0 rounded-lg border border-border bg-card p-4">
       <h2 className="text-sm font-semibold text-foreground">Threat Vector Breakdown</h2>
       <p className="mb-3 text-xs text-muted-foreground">Last 14 days by crime category</p>
       <ul className="flex flex-col gap-2.5">

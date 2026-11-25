@@ -7,11 +7,11 @@ import { riskFill, riskLabel, formatNum } from "@/lib/format"
 import { ArrowDownRight, ArrowUpRight, Minus, MapPin } from "lucide-react"
 
 const LEGEND = [
-  { label: "Low", tier: 1 },
-  { label: "Guarded", tier: 2 },
-  { label: "Elevated", tier: 3 },
-  { label: "High", tier: 4 },
-  { label: "Critical", tier: 5 },
+  { label: "Low", range: "0–29", tier: 1 },
+  { label: "Guarded", range: "30–44", tier: 2 },
+  { label: "Elevated", range: "45–59", tier: 3 },
+  { label: "High", range: "60–74", tier: 4 },
+  { label: "Critical", range: "75+", tier: 5 },
 ] as const
 
 function TrendIcon({ trend }: { trend: string }) {
@@ -29,29 +29,33 @@ export function RiskMapSection({ states }: { states: StateRisk[] }) {
     <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
       {/* Map */}
       <div className="rounded-lg border border-border bg-card p-4">
-        <div className="mb-2 flex items-start justify-between">
+        <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-foreground">National Risk Heatmap</h2>
             <p className="text-xs text-muted-foreground">
               Predicted 7-day cybercrime risk index by state. Click a state to inspect.
             </p>
           </div>
+          <span className="rounded border border-primary/20 bg-primary/[0.06] px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-primary">
+            State model · 7 days
+          </span>
         </div>
         <IndiaHeatmap states={states} selectedCode={selectedCode} onSelect={setSelectedCode} />
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            {LEGEND.map((l) => (
-              <div key={l.tier} className="flex items-center gap-1">
-                <span
-                  className="size-3 rounded-sm"
-                  style={{ background: `var(--risk-${l.tier})` }}
-                  aria-hidden
-                />
-                <span className="text-[10px] text-muted-foreground">{l.label}</span>
-              </div>
-            ))}
-          </div>
-          <span className="font-mono text-[10px] text-muted-foreground">index 0–100</span>
+        <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 sm:flex sm:flex-wrap sm:items-center sm:gap-x-3">
+          {LEGEND.map((l) => (
+            <div key={l.tier} className="flex items-center gap-1.5">
+              <span
+                className="size-2.5 shrink-0 rounded-sm"
+                style={{ background: `var(--risk-${l.tier})` }}
+                aria-hidden
+              />
+              <span className="text-[10px] text-muted-foreground">{l.label}</span>
+              <span className="font-mono text-[9px] text-muted-foreground/70">{l.range}</span>
+            </div>
+          ))}
+          <span className="col-span-2 pt-1 font-mono text-[9px] text-muted-foreground sm:ml-auto sm:pt-0 sm:text-[10px]">
+            Risk index · 0–100
+          </span>
         </div>
       </div>
 
