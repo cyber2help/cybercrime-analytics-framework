@@ -27,7 +27,7 @@ export function DashboardHeader({ jurisdictionCount }: { jurisdictionCount: numb
             <span className="flex items-center gap-2">
               <span className="text-[15px] font-bold tracking-[0.16em] text-foreground">PRAHARI</span>
               <span className="rounded border border-primary/20 bg-primary/[0.08] px-1.5 py-0.5 font-mono text-[9px] tracking-wide text-primary">
-                I4C · MHA
+                I4C · MHA concept
               </span>
             </span>
             <span className="mt-0.5 block truncate text-[10px] tracking-wide text-muted-foreground">
